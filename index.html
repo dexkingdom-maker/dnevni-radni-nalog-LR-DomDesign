@@ -32,18 +32,18 @@ button{font:inherit;cursor:pointer}
 .sheet{width:794px;height:1123px;background:#fff;margin:0 0 14px;padding:26px 34px 22px;display:flex;flex-direction:column;gap:10px;position:relative;box-shadow:0 2px 10px #0006}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;min-height:70px}
 .hdr img{height:62px}
-.hdr .co{text-align:right;font-size:10px;line-height:1.35;color:#333}
-.hdr .co b{font-size:13px;color:var(--navy)}
+.hdr .co{text-align:right;font-size:11.5px;line-height:1.35;color:#333}
+.hdr .co b{font-size:15px;color:var(--navy)}
 .ban{background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:8px 12px;border-radius:3px;display:flex;justify-content:space-between;align-items:center}
-.ban small{font-size:11px;font-weight:400}
-.sec{background:var(--navy);color:#fff;font-weight:700;font-size:11px;padding:4px 8px}
+.ban small{font-size:12.5px;font-weight:400}
+.sec{background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:4px 8px}
 table{border-collapse:collapse;width:100%;table-layout:fixed}
 td,th{border:1px solid var(--line);padding:0;position:relative;vertical-align:middle}
-th{background:var(--lab);font-size:10px;line-height:1.1;padding:4px 2px;text-align:center;color:#16365f}
-th small{display:block;font-weight:400;font-size:8px;color:#444}
-td.lab{background:var(--lab);font-size:11px;font-weight:700;color:#16365f;padding:0 7px;width:19%}
-td.n{font-size:10px;text-align:center;color:#555;width:3%}
-tr.a td{height:42px}tr.f td{height:34px}tr.m td{height:38px}
+th{background:var(--lab);font-size:12px;line-height:1.1;padding:4px 2px;text-align:center;color:#16365f}
+th small{display:block;font-weight:400;font-size:9.5px;color:#444}
+td.lab{background:var(--lab);font-size:12.5px;font-weight:700;color:#16365f;padding:0 7px;width:19%}
+td.n{font-size:12px;text-align:center;color:#555;width:3%}
+tr.a td{height:45px}tr.f td{height:34px}tr.m td{height:38px}
 input[type=text],input[type=number],input[type=time],input[type=date],textarea,.val{width:100%;height:100%;border:0;background:transparent;font:600 15px Arial,Helvetica,sans-serif;color:var(--ink);padding:0 4px;outline:0;display:block;border-radius:0}
 input.c,.val.c{text-align:center}
 .val{display:flex;align-items:center}.val.c{justify-content:center}
@@ -53,7 +53,7 @@ textarea{resize:none;padding:3px 5px;line-height:1.2;font-size:13px;overflow:hid
 input:focus,textarea:focus{background:#fff8c9}
 .pick{display:flex;align-items:center;justify-content:center;font:600 16px Arial,Helvetica,sans-serif;color:var(--ink);height:100%;min-height:30px}
 .pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;cursor:pointer}
-.pick.izv span{font-size:12.5px;line-height:1.05;text-align:center;padding:0 2px;white-space:normal;font-weight:600}
+.pick.izv span{font-size:13.5px;line-height:1.05;text-align:center;padding:0 2px;white-space:normal;font-weight:600}
 .pick.izv.ph::after{content:"+";font-size:16px}
 #addw{position:fixed;inset:0;background:#000b;z-index:56;display:none;align-items:center;justify-content:center;padding:18px}
 #addw .in{background:#fff;border-radius:10px;padding:16px;width:100%;max-width:360px}
@@ -63,13 +63,13 @@ input:focus,textarea:focus{background:#fff8c9}
 #who label.wr input{width:26px;height:26px}
 .pick.ph::after{content:"▾";color:#9aa6bd;font-size:11px}
 .strip td.lab{width:11%}
-.chk{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-right:12px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;margin-right:12px}
 .box{width:17px;height:17px;border:1.5px solid #111;display:inline-flex;align-items:center;justify-content:center;font:700 16px Arial;color:var(--ink);background:#fff;line-height:1;cursor:pointer;user-select:none}
-.foot{font-size:9px;color:#333}
+.foot{font-size:10.5px;color:#333}
 .sign{display:flex;gap:30px;margin-top:auto}
 .sign div{flex:1}
 .sign canvas{width:100%;height:92px;border:1px solid #111;border-radius:2px;background:#fff;touch-action:none;display:block}
-.sign label{font-size:11px;font-weight:700;color:#16365f;display:flex;justify-content:space-between;margin-bottom:3px}
+.sign label{font-size:12.5px;font-weight:700;color:#16365f;display:flex;justify-content:space-between;margin-bottom:3px}
 .sign label button{font-size:10px;border:0;background:#e5e9f1;border-radius:4px;padding:2px 8px}
 .warn{font-size:10px;color:#b3261e;font-weight:700;min-height:12px}
 .fillrow{flex:1;display:flex;flex-direction:column;gap:10px}
@@ -125,8 +125,8 @@ td.over{outline:2px solid #b3261e;outline-offset:-2px}
  <table id="info" style="margin-top:-2px">
   <tr class="f"><td class="lab">Datum <span class="star" style="color:#b3261e">*</span></td><td><input type="text" id="datum" class="f" data-k="datum" placeholder="+ Upiši datum"></td><td class="lab">Mjesto</td><td><input type="text" data-k="mjesto"></td></tr>
   <tr class="f"><td class="lab">Gradilište <span class="star" style="color:#b3261e">*</span></td><td><input type="text" id="gradiliste" data-k="gradiliste" placeholder="+ Upiši gradilište"></td><td class="lab">Broj naloga</td><td><input type="text" id="brnaloga" data-k="brnaloga"></td></tr>
-  <tr class="f"><td class="lab">Izvođač <span class="star" style="color:#b3261e">*</span></td><td class="izvtd" style="white-space:nowrap"><span class="chk" style="margin-left:12px"><span class="box" data-chk="izv_lr"></span>LR DomDesign</span><span class="chk"><span class="box" data-chk="izv_koop"></span>Kooperant:</span></td><td class="lab">Voditelj ekipe <span class="star" style="color:#b3261e">*</span></td><td><input type="text" data-k="voditelj" id="voditelj" list="wl" placeholder="+ Upiši voditelja"></td></tr>
-  <tr class="f"><td class="lab" style="font-size:10px">Kooperant (naziv) <span class="star" style="color:#b3261e">*</span></td><td colspan="3" class="kooptd"><input type="text" data-k="kooperant" placeholder="+ Upiši kooperanta"></td></tr>
+  <tr class="f"><td class="lab">Izvođač <span class="star" style="color:#b3261e">*</span></td><td class="izvtd" style="white-space:nowrap"><span class="chk" style="margin-left:6px;margin-right:6px;font-size:12.5px;gap:4px"><span class="box" data-chk="izv_lr"></span>LR DomDesign</span><span class="chk" style="font-size:12.5px;gap:4px;margin-right:0"><span class="box" data-chk="izv_koop"></span>Kooperant</span></td><td class="lab">Voditelj ekipe <span class="star" style="color:#b3261e">*</span></td><td><input type="text" data-k="voditelj" id="voditelj" list="wl" placeholder="+ Upiši voditelja"></td></tr>
+  <tr class="f"><td class="lab" style="font-size:12px">Kooperant (naziv) <span class="star" style="color:#b3261e">*</span></td><td colspan="3" class="kooptd"><input type="text" data-k="kooperant" placeholder="+ Upiši kooperanta"></td></tr>
   <tr class="f"><td class="lab">Radnici <span class="star" style="color:#b3261e">*</span></td><td colspan="3" id="tdRad"><div id="chips" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 7px;min-height:34px"></div></td></tr>
  </table>
  <div class="sec" style="margin-bottom:-10px">A. IZVEDENI RADOVI</div>
@@ -144,12 +144,12 @@ td.over{outline:2px solid #b3261e;outline-offset:-2px}
  <div class="sec" style="margin-bottom:-10px">RADNICI I RADNO VRIJEME</div>
  <table id="tR"><colgroup><col style="width:5%"><col><col style="width:14%"><col style="width:14%"><col style="width:12%"><col style="width:12%"></colgroup>
  <thead><tr><th>Rb.</th><th>Ime i prezime</th><th>Dolazak</th><th>Odlazak</th><th>Pauza (h)</th><th>Sati</th></tr></thead><tbody></tbody>
- <tfoot><tr class="f"><td colspan="5" style="text-align:right;font-size:11px;font-weight:700;padding-right:8px;background:#f1f1f1">Ukupno sati radnika</td><td><div class="val c" id="ukSati"></div></td></tr></tfoot></table>
- <div class="sec" style="margin-bottom:-10px">B. OSTALI RAD I ZASTOJI <span style="font-weight:400;font-size:9px">(nošenje, čišćenje, pomoćni radovi, zastoj s razlogom)</span></div>
+ <tfoot><tr class="f"><td colspan="5" style="text-align:right;font-size:12.5px;font-weight:700;padding-right:8px;background:#f1f1f1">Ukupno sati radnika</td><td><div class="val c" id="ukSati"></div></td></tr></tfoot></table>
+ <div class="sec" style="margin-bottom:-10px">B. OSTALI RAD I ZASTOJI <span style="font-weight:400;font-size:11px">(nošenje, čišćenje, pomoćni radovi, zastoj s razlogom)</span></div>
  <table id="tB"><colgroup><col><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th>Opis</th><th>Sati po osobi</th><th>Radnici</th></tr></thead><tbody></tbody></table>
  <div class="sec" style="margin-bottom:-10px">D. PROBLEMI, NAPOMENE, FOTOGRAFIJE</div>
  <table><tr><td style="height:130px"><textarea data-k="problemi" style="height:128px;font-size:14px;white-space:pre-wrap" placeholder=""></textarea></td></tr>
- <tr class="f"><td style="padding-left:7px;font-size:12px;white-space:nowrap">Fotografije priložene: <span class="chk" style="margin-left:6px"><span class="box" data-chk="foto_da"></span>DA</span><span class="chk"><span class="box" data-chk="foto_ne"></span>NE</span> Broj: <input type="text" data-k="foto_br" style="display:inline-block;vertical-align:middle;width:70px;height:24px;border-bottom:1px solid #111"></td></tr></table>
+ <tr class="f"><td style="padding-left:7px;font-size:13.5px;white-space:nowrap">Fotografije priložene: <span class="chk" style="margin-left:6px"><span class="box" data-chk="foto_da"></span>DA</span><span class="chk"><span class="box" data-chk="foto_ne"></span>NE</span> Broj: <input type="text" data-k="foto_br" style="display:inline-block;vertical-align:middle;width:70px;height:24px;border-bottom:1px solid #111"></td></tr></table>
  <div class="sec" style="margin-bottom:-10px">E. PRIJEVOZ VOZILOM</div>
  <table style="margin-bottom:-10px"><tr class="f"><td class="lab" style="width:8%">Vozilo</td><td><input type="text" data-k="vozilo"></td><td class="lab" style="width:8%">Vozač</td><td><input type="text" data-k="vozac" list="wl"></td><td class="lab" style="width:12%">Km početak</td><td><input type="number" inputmode="numeric" class="c" id="kmP" data-k="kmP"></td><td class="lab" style="width:9%">Km kraj</td><td><input type="number" inputmode="numeric" class="c" id="kmK" data-k="kmK"></td><td class="lab" style="width:12%">Ukupno km</td><td><div class="val c" id="kmU"></div></td></tr></table>
  <table id="tV"><colgroup><col style="width:5%"><col style="width:24%"><col style="width:24%"><col style="width:17%"><col style="width:8%"><col></colgroup><thead><tr><th>Rb.</th><th>Od<small>napisati mjesto</small></th><th>Do<small>napisati mjesto</small></th><th>Svrha<small>radnici / materijal / ostalo</small></th><th>Km</th><th>Napomena</th></tr></thead><tbody></tbody></table>
@@ -623,7 +623,7 @@ function jmFor(c){if(!c)return '';if(c==='UA'||c==='RO')return 'kom';if(c==='OS'
 
 /* ---------- pomoćne ---------- */
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
-function tx(k){var t=el('textarea',{rows:'1'});t.dataset.k=k;t.setAttribute('autocomplete','off');t.style.padding='3px 4px';t.style.fontSize='13px';t.style.lineHeight='1.15';t.style.resize='none';return t}
+function tx(k){var t=el('textarea',{rows:'1'});t.dataset.k=k;t.setAttribute('autocomplete','off');t.style.padding='3px 4px';t.style.fontSize='14px';t.style.lineHeight='1.15';t.style.resize='none';return t}
 function txt(k,cls,ph,mode){var i=el('input',{type:'text'});if(cls)i.className=cls;if(mode)i.setAttribute('inputmode',mode);i.dataset.k=k;i.autocomplete='off';return i}
 function num(k,cls){var i=el('input',{type:'number',inputmode:'decimal',step:'any'});i.className=cls||'c';i.dataset.k=k;return i}
 function workerNames(){var a=[];for(var i=1;i<=5;i++){var n=String(state['r'+i+'ime']||'').trim().split(/\s+/)[0];if(n)a.push(n)}return a}
@@ -668,8 +668,8 @@ for(var r=1;r<=17;r++){(function(r){
   sif.querySelector('select').options[0].textContent='—';
   sif._on=function(v){var j=jmFor(v);if(j){jm._sel.value=j;jm._upd();setv('a'+r+'jm',j)}};
   [kat].forEach(function(p){p.style.fontSize='16px'});
-  var ta=el('textarea',{rows:'2'});ta.dataset.k='a'+r+'lok';ta.style.fontSize='13px';ta.style.padding='3px 4px';ta.style.lineHeight='1.15';ta.style.resize='none';ta.setAttribute('rows','1');
-  var nap=el('textarea',{rows:'2'});nap.dataset.k='a'+r+'nap';nap.style.fontSize='11px';nap.style.lineHeight='1.1';nap.style.padding='3px 3px';nap.style.resize='none';nap.setAttribute('rows','1');
+  var ta=el('textarea',{rows:'2'});ta.dataset.k='a'+r+'lok';ta.style.fontSize='14px';ta.style.padding='3px 4px';ta.style.lineHeight='1.15';ta.style.resize='none';ta.setAttribute('rows','1');
+  var nap=el('textarea',{rows:'2'});nap.dataset.k='a'+r+'nap';nap.style.fontSize='12.5px';nap.style.lineHeight='1.1';nap.style.padding='3px 3px';nap.style.resize='none';nap.setAttribute('rows','1');
   var deb=el('input',{type:'number',inputmode:'numeric'});deb.className='c';deb.dataset.k='a'+r+'deb';
   var izv=whoPick('a'+r+'izv');var sati=num('a'+r+'sati');var kol=num('a'+r+'kol');kol.style.fontWeight='700';
   [td(kat),td(ta),td(sif),td(deb),td(kol),td(jm),td(sati),td(izv),td(nap)].forEach(function(x){tr.appendChild(x)});
@@ -716,13 +716,13 @@ function bind(root){
     if(f.tagName==='SELECT'){if(state[k]!=null)f.value=state[k];var w=f.parentNode;if(w._upd)w._upd();
       f.addEventListener('change',function(){setv(k,f.value);after()})}
     else{if(state[k]!=null)f.value=state[k];f.addEventListener('input',function(){fitEl(f);setv(k,f.value);if(k==='datum'){setv('_datumManual',true);if(!state._brManual){var nb=brFromDatum(f.value);setv('brnaloga',nb);var bi=$('#brnaloga');if(bi){bi.value=nb;fitEl(bi)}}}if(k==='brnaloga')setv('_brManual',!!f.value.trim());after();mirror()})}})}
-var GROW={tA:[42,30,84],tB:[34,28,64],tV:[34,28,64],tM:[38,28,64]};
+var GROW={tA:[45,32,84],tB:[34,28,64],tV:[34,28,64],tM:[38,28,64]};
 function growField(f){
   var tb=f.closest('table');var cfg=GROW[tb&&tb.id];if(!cfg)return false;
   if(!f._base)f._base=parseFloat(f.style.fontSize)||13;
   var sz=f._base,need;function meas(){var h=f.style.height,w=f.style.width;var cw=f.clientWidth;f.style.height='0px';f.style.width=Math.max(20,cw-10)+'px';var n=f.scrollHeight;f.style.height=h;f.style.width=w;return n}
   f.style.fontSize=sz+'px';need=meas();
-  while(need>cfg[2]&&sz>8.5){sz-=0.5;f.style.fontSize=sz+'px';need=meas()}
+  while(need>cfg[2]&&sz>10){sz-=0.5;f.style.fontSize=sz+'px';need=meas()}
   f._need=Math.min(need,cfg[2]);var td=f.closest('td');if(td)td.classList.toggle('over',need>cfg[2]+1);
   relayoutSoon();return true}
 var _rl=false;function relayoutSoon(){if(_rl)return;_rl=true;setTimeout(function(){_rl=false;relayout()},0)}
@@ -734,8 +734,8 @@ function relayout(){
   $$('.sheet').forEach(function(sh){
     var mine=rows.filter(function(o){return sh.contains(o.tr)});if(!mine.length)return;
     for(var k=0;k<6;k++){var ov=sh.scrollHeight-sh.clientHeight;if(ov<=0)break;
-      var c=mine.filter(function(o){return o.h<=o.base&&o.cur>o.min});if(!c.length)c=mine.filter(function(o){return o.cur>o.base});if(!c.length)break;
-      var per=Math.ceil(ov/c.length);c.forEach(function(o){var lo=o.h<=o.base?o.min:o.base;o.cur=Math.max(lo,o.cur-per);apply(o)})}
+      var c=mine.filter(function(o){return o.h<=o.base&&o.cur>o.min});if(!c.length)c=mine.filter(function(o){return o.cur>o.base});if(!c.length)c=mine.filter(function(o){return o.cur>o.min});if(!c.length)break;
+      var per=Math.ceil(ov/c.length);c.forEach(function(o){var lo=(o.h<=o.base||o.cur<=o.base)?o.min:o.base;o.cur=Math.max(lo,o.cur-per);apply(o)})}
     mine.forEach(function(o){$$('textarea',o.tr).forEach(function(f){var td=f.closest('td');if(td)td.classList.toggle('over',f.scrollHeight>f.clientHeight+1)})})})}
 function fitEl(f){
   if(f.tagName==='TEXTAREA'&&growField(f))return;
@@ -743,7 +743,7 @@ function fitEl(f){
   if(!f._base)f._base=parseFloat(getComputedStyle(f).fontSize)||14;
   var s=f._base;f.style.fontSize=s+'px';
   function over(){return isTa?(f.scrollHeight>f.clientHeight+1):(f.scrollWidth>f.clientWidth+1)}
-  while(over()&&s>8.5){s-=0.5;f.style.fontSize=s+'px'}
+  while(over()&&s>10){s-=0.5;f.style.fontSize=s+'px'}
   var td=f.closest('td');if(td)td.classList.toggle('over',over())}
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&e.target.closest('#tA,#tB,#tV,#tM'))e.preventDefault()});
 function fitAll(){$$('textarea,input[type=text]').forEach(fitEl)}
