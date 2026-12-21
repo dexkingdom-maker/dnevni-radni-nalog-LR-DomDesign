@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Dnevni radni nalog - LR DomDesign</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16365f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radni nalog">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <meta name="claude:search" content="Obrazac Dnevni radni nalog za gradilište: izgleda kao papirnati A4 obrazac, ispunjavaju se samo rubrike (radovi, radnici, prijevoz, materijal). Gumb Pošalji napravi PDF i otvori dijeljenje (Viber, mail). Daily work order form for a drywall construction crew.">
 <style>
 :root{--navy:#16365f;--lab:#dfe6f2;--ink:#1c2f80;--line:#1a1a1a}
@@ -957,6 +964,8 @@ $('#bSend').addEventListener('click',function(){
   buildPdf().then(function(blob){showDone(blob,fileName())})
   .catch(function(e){toast('Greška pri izradi PDF-a. Pokušaj ponovno.',4000);try{console.error(e)}catch(_){}}).then(function(){busy=false;b.textContent='Pošalji'})});
 })();
+
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
 </script>
 </body>
 </html>
