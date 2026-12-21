@@ -130,10 +130,10 @@ td.over{outline:2px solid #b3261e;outline-offset:-2px}
   <tr class="f"><td class="lab">Radnici <span class="star" style="color:#b3261e">*</span></td><td colspan="3" id="tdRad"><div id="chips" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 7px;min-height:34px"></div></td></tr>
  </table>
  <div class="sec" style="margin-bottom:-10px">A. IZVEDENI RADOVI</div>
- <table id="tA"><colgroup><col style="width:3%"><col style="width:5%"><col style="width:5%"><col style="width:26%"><col style="width:7.5%"><col style="width:6%"><col style="width:6%"><col style="width:9%"><col style="width:5.5%"><col style="width:5%"><col style="width:10%"><col></colgroup>
- <thead><tr><th>Rb.</th><th>Kat</th><th>Str.<small>L D S</small></th><th>Lokacija pozicije<small>prostor i kratki opis položaja</small></th><th>Šifra<small>rada</small></th><th>Deb.<small>mm</small></th><th>Str. zida<small>1 / 2</small></th><th>Količina</th><th>J.M.</th><th>Sati<small>ekipe</small></th><th>Izveli<small>ime radnika</small></th><th>Napomena</th></tr></thead>
+ <table id="tA"><colgroup><col style="width:3%"><col style="width:5%"><col style="width:31%"><col style="width:7.5%"><col style="width:6%"><col style="width:6%"><col style="width:9%"><col style="width:5.5%"><col style="width:5%"><col style="width:10%"><col></colgroup>
+ <thead><tr><th>Rb.</th><th>Kat</th><th>Opis stavke<small>što je rađeno i gdje</small></th><th>Šifra<small>rada</small></th><th>Deb.<small>mm</small></th><th>Str. zida<small>1 / 2</small></th><th>Količina</th><th>J.M.</th><th>Sati<small>ekipe</small></th><th>Izveli<small>ime radnika</small></th><th>Napomena</th></tr></thead>
  <tbody></tbody></table>
- <div class="foot"><b>Kratice:</b> Str. (strana od stepeništa): L lijevo, D desno, S sredina | Str. zida: 1 jedna strana, 2 obje strane | Deb.: debljina u mm (profil, vuna) | Šifra rada = rad + element (Z zid, S strop, O obloga, L L maska); popis u „Šifre i upute“</div>
+ <div class="foot"><b>Kratice:</b> Str. zida: 1 jedna strana, 2 obje strane | Deb.: debljina u mm (profil, vuna) | Šifra rada = rad + element (Z zid, S strop, O obloga, L L maska); popis u „Šifre i upute“</div>
  <div class="warn noprint" id="wSati"></div>
 </div>
 
@@ -664,15 +664,15 @@ var JM=[['m²','m²'],["m'","m' (metar)"],['kom','kom']];
 var tb=$('#tA tbody');
 for(var r=1;r<=17;r++){(function(r){
   var tr=el('tr',{class:'a'});tr.appendChild(el('td',{class:'n'},String(r)));
-  var kat=pick('a'+r+'kat',KAT),str=pick('a'+r+'str',STR),sif=pick('a'+r+'sif',SIFRE),sz=pick('a'+r+'sz',SZ),jm=pick('a'+r+'jm',JM);
+  var kat=pick('a'+r+'kat',KAT),sif=pick('a'+r+'sif',SIFRE),sz=pick('a'+r+'sz',SZ),jm=pick('a'+r+'jm',JM);
   sif.querySelector('select').options[0].textContent='—';
   sif._on=function(v){var j=jmFor(v);if(j){jm._sel.value=j;jm._upd();setv('a'+r+'jm',j)}};
-  [kat,str].forEach(function(p){p.style.fontSize='16px'});
+  [kat].forEach(function(p){p.style.fontSize='16px'});
   var ta=el('textarea',{rows:'2'});ta.dataset.k='a'+r+'lok';ta.style.fontSize='13px';ta.style.padding='3px 4px';ta.style.lineHeight='1.15';ta.style.resize='none';ta.setAttribute('rows','1');
   var nap=el('textarea',{rows:'2'});nap.dataset.k='a'+r+'nap';nap.style.fontSize='11px';nap.style.lineHeight='1.1';nap.style.padding='3px 3px';nap.style.resize='none';nap.setAttribute('rows','1');
   var deb=el('input',{type:'number',inputmode:'numeric'});deb.className='c';deb.dataset.k='a'+r+'deb';
   var izv=whoPick('a'+r+'izv');var sati=num('a'+r+'sati');var kol=num('a'+r+'kol');kol.style.fontWeight='700';
-  [td(kat),td(str),td(ta),td(sif),td(deb),td(sz),td(kol),td(jm),td(sati),td(izv),td(nap)].forEach(function(x){tr.appendChild(x)});
+  [td(kat),td(ta),td(sif),td(deb),td(sz),td(kol),td(jm),td(sati),td(izv),td(nap)].forEach(function(x){tr.appendChild(x)});
   tb.appendChild(tr)})(r)}
 
 /* ---------- radnici ---------- */
@@ -756,7 +756,7 @@ function markReq(){
   var anyW=[1,2,3,4,5].some(function(i){return !emp('r'+i+'ime')});setReq($('#tdRad'),!anyW);
   for(var i=1;i<=5;i++){var has=!emp('r'+i+'ime');setReq($('[data-k=r'+i+'d]'),has&&emp('r'+i+'d'));setReq($('[data-k=r'+i+'o]'),has&&emp('r'+i+'o'))}
   for(var r=1;r<=17;r++){
-    var keys=['kat','lok','sif','kol','sati','izv','deb','str','sz','jm'];
+    var keys=['kat','lok','sif','kol','sati','izv','deb','sz','jm'];
     var started=keys.some(function(k){return !emp('a'+r+k)});
     var sif=String(state['a'+r+'sif']||'');var needDeb=/^(K|V)[ZSOL]$/.test(sif)||sif==='UA';
     ['kat','lok','sif','kol','sati','izv'].forEach(function(k){var e=$('[data-k=a'+r+k+'],[data-who=a'+r+k+']');setReq(e,started&&emp('a'+r+k))});
@@ -849,8 +849,7 @@ function helpHtml(){
   h+='</table><div style="font-size:12px;margin:4px 0">J.M. je m², a za L masku m\' (metar duljine).</div><table style="margin-top:8px"><colgroup><col style="width:36%"><col style="width:11%"><col></colgroup><tr><th>Ostalo</th><th>Šifra</th><th>Količina</th></tr><tr><td>UA profili za vrata</td><td class="c">UA</td><td>broj vrata u kom (1 vrata = 2 UA profila); u Deb. širina UA profila</td></tr><tr><td>Revizioni otvori</td><td class="c">RO</td><td>broj u kom; dimenzije u napomenu</td></tr><tr><td>Ostalo</td><td class="c">OS</td><td>opisati u napomeni; sate upisati</td></tr></table>';
   h+='<h3>Što se upisuje u pojedine stupce</h3><table><colgroup><col style="width:26%"><col></colgroup>'+
    '<tr><td><b>Kat</b></td><td>PR prizemlje, 1 do 5 kat</td></tr>'+
-   '<tr><td><b>Str.</b></td><td>L lijevo · D desno · S sredina (gledano od stepeništa)</td></tr>'+
-   '<tr><td><b>Lokacija</b></td><td>prostor i kratak opis položaja običnim riječima, npr. „odvjetnički ured, zid uz stepenište“</td></tr>'+
+   '<tr><td><b>Opis stavke</b></td><td>što je rađeno i gdje, običnim riječima, npr. „odvjetnički ured, zid uz stepenište“</td></tr>'+
    '<tr><td><b>Deb. (mm)</b></td><td>konstrukcije (KZ, KS, KO, KL): širina profila 50, 75 ili 100 · vuna (VZ, VS, VO, VL): debljina vune · UA: širina UA profila</td></tr>'+
    '<tr><td><b>Str. zida</b></td><td>samo za zid: 1 jedna strana, 2 obje strane</td></tr>'+
    '<tr><td><b>Količina</b></td><td>izmjerena površina u m² (ne broj ploča); L maska u m\' (duljina); vrata u kom</td></tr>'+
@@ -902,8 +901,8 @@ function problems(){
   var p=[];
   for(var r=1;r<=17;r++){
     var g=function(k){return String(state['a'+r+k]||'').trim()};
-    if(!(g('kat')||g('str')||g('lok')||g('sif')||g('kol')||g('deb')||g('sati')||g('izv')))continue;
-    var miss=[];if(!g('kat'))miss.push('kat');if(!g('lok'))miss.push('lokacija');if(!g('sif'))miss.push('šifra');if(!g('kol'))miss.push('količina');if(!g('sati'))miss.push('sati');if(!g('izv'))miss.push('izveli');
+    if(!(g('kat')||g('lok')||g('sif')||g('kol')||g('deb')||g('sati')||g('izv')))continue;
+    var miss=[];if(!g('kat'))miss.push('kat');if(!g('lok'))miss.push('opis stavke');if(!g('sif'))miss.push('šifra');if(!g('kol'))miss.push('količina');if(!g('sati'))miss.push('sati');if(!g('izv'))miss.push('izveli');
     if(/^(K|V)[ZSOL]$/.test(g('sif'))||g('sif')==='UA'){if(!g('deb'))miss.push('debljina')}
     if(miss.length)p.push('Redak '+r+' u dijelu A: nedostaje '+miss.join(', '))}
   var ws=$('#wSati').textContent,wk=$('#wKm').textContent;if(ws)p.push(ws.replace('Pažnja: ',''));if(wk)p.push(wk.replace('Pažnja: ',''));
