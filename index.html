@@ -716,26 +716,29 @@ function bind(root){
     if(f.tagName==='SELECT'){if(state[k]!=null)f.value=state[k];var w=f.parentNode;if(w._upd)w._upd();
       f.addEventListener('change',function(){setv(k,f.value);after()})}
     else{if(state[k]!=null)f.value=state[k];f.addEventListener('input',function(){fitEl(f);setv(k,f.value);if(k==='datum'){setv('_datumManual',true);if(!state._brManual){var nb=brFromDatum(f.value);setv('brnaloga',nb);var bi=$('#brnaloga');if(bi){bi.value=nb;fitEl(bi)}}}if(k==='brnaloga')setv('_brManual',!!f.value.trim());after();mirror()})}})}
-var GROW={tA:[45,32,84],tB:[34,28,64],tV:[34,28,64],tM:[38,28,64]};
+var GROW={tA:[45,32],tB:[34,28],tV:[34,28],tM:[38,28]};
+function measTa(f){var h=f.style.height,w=f.style.width,cw=f.clientWidth;f.style.height='0px';f.style.width=Math.max(20,cw-10)+'px';var n=f.scrollHeight;f.style.height=h;f.style.width=w;return n}
 function growField(f){
-  var tb=f.closest('table');var cfg=GROW[tb&&tb.id];if(!cfg)return false;
+  var tb=f.closest('table');if(!GROW[tb&&tb.id])return false;
   if(!f._base)f._base=parseFloat(f.style.fontSize)||13;
-  var sz=f._base,need;function meas(){var h=f.style.height,w=f.style.width;var cw=f.clientWidth;f.style.height='0px';f.style.width=Math.max(20,cw-10)+'px';var n=f.scrollHeight;f.style.height=h;f.style.width=w;return n}
-  f.style.fontSize=sz+'px';need=meas();
-  while(need>cfg[2]&&sz>10){sz-=0.5;f.style.fontSize=sz+'px';need=meas()}
-  f._need=Math.min(need,cfg[2]);var td=f.closest('td');if(td)td.classList.toggle('over',need>cfg[2]+1);
   relayoutSoon();return true}
 var _rl=false;function relayoutSoon(){if(_rl)return;_rl=true;setTimeout(function(){_rl=false;relayout()},0)}
 function relayout(){
-  var rows=[];Object.keys(GROW).forEach(function(id){var t=document.getElementById(id);if(!t)return;$$('tbody tr',t).forEach(function(tr){rows.push({tr:tr,cfg:GROW[id]})})});
-  rows.forEach(function(o){var need=0;$$('textarea',o.tr).forEach(function(f){need=Math.max(need,f._need||0)});o.base=o.cfg[0];o.min=o.cfg[1];o.h=Math.max(o.base,Math.ceil(need));o.cur=o.h});
-  function apply(o){var v=(o.cur===o.base)?'':o.cur+'px';$$('td',o.tr).forEach(function(td){td.style.height=v});}
-  rows.forEach(apply);
+  var rows=[],tas=[];Object.keys(GROW).forEach(function(id){var t=document.getElementById(id);if(!t)return;$$('tbody tr',t).forEach(function(tr){rows.push({tr:tr,cfg:GROW[id]});$$('textarea',tr).forEach(function(f){if(!f._base)f._base=parseFloat(f.style.fontSize)||13;tas.push(f)})})});
+  tas.forEach(function(f){f.style.fontSize=f._base+'px'});
+  function apply(o){var v=(o.cur===o.base)?'':o.cur+'px';$$('td',o.tr).forEach(function(td){td.style.height=v})}
+  function compute(list){list.forEach(function(o){var need=0;$$('textarea',o.tr).forEach(function(f){need=Math.max(need,measTa(f))});o.base=o.cfg[0];o.min=o.cfg[1];o.h=Math.max(o.base,Math.ceil(need));o.cur=o.h;apply(o)})}
+  function squeeze(sh,mine){for(var k=0;k<6;k++){var ov=sh.scrollHeight-sh.clientHeight;if(ov<=0)return true;
+      var c=mine.filter(function(o){return o.h<=o.base&&o.cur>o.min});if(!c.length)c=mine.filter(function(o){return o.cur>o.base});if(!c.length)c=mine.filter(function(o){return o.cur>o.min});if(!c.length)return false;
+      var per=Math.ceil(ov/c.length);c.forEach(function(o){var lo=(o.h<=o.base||o.cur<=o.base)?o.min:o.base;o.cur=Math.max(lo,o.cur-per);apply(o)})}
+    return sh.scrollHeight-sh.clientHeight<=0}
   $$('.sheet').forEach(function(sh){
     var mine=rows.filter(function(o){return sh.contains(o.tr)});if(!mine.length)return;
-    for(var k=0;k<6;k++){var ov=sh.scrollHeight-sh.clientHeight;if(ov<=0)break;
-      var c=mine.filter(function(o){return o.h<=o.base&&o.cur>o.min});if(!c.length)c=mine.filter(function(o){return o.cur>o.base});if(!c.length)c=mine.filter(function(o){return o.cur>o.min});if(!c.length)break;
-      var per=Math.ceil(ov/c.length);c.forEach(function(o){var lo=(o.h<=o.base||o.cur<=o.base)?o.min:o.base;o.cur=Math.max(lo,o.cur-per);apply(o)})}
+    compute(mine);
+    /* prvo samo stisni prazne redove; tek ako ni to nije dosta, smanji font dugih tekstova */
+    for(var r=0;r<9&&!squeeze(sh,mine);r++){
+      var any=false;mine.forEach(function(o){if(o.h>o.base){$$('textarea',o.tr).forEach(function(f){var fs=parseFloat(f.style.fontSize);if(fs>10&&measTa(f)>o.base){f.style.fontSize=(fs-0.5)+'px';any=true}})}});
+      if(!any)break;compute(mine)}
     mine.forEach(function(o){$$('textarea',o.tr).forEach(function(f){var td=f.closest('td');if(td)td.classList.toggle('over',f.scrollHeight>f.clientHeight+1)})})})}
 function fitEl(f){
   if(f.tagName==='TEXTAREA'&&growField(f))return;
